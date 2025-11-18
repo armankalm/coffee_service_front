@@ -10,7 +10,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/stores" element={<StoresPage />} />
-        <Route path="/category/coffee" element={<CategoryPage />} />
+        <Route path="/category/:category" element={<CategoryPage />} />
       </Routes>
     </Router>
   );

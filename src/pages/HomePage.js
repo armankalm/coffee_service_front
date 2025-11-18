@@ -30,12 +30,12 @@ function HomePage() {
       <div className="content">
         {/* Табы */}
         <div className="tabs">
-          <button className="tab active">для тебя</button>
-          <button className="tab">новинки</button>
+          <button className="tab active" onClick={() => navigate('/category/for-you')}>для тебя</button>
+          <button className="tab" onClick={() => navigate('/category/new')}>новинки</button>
           <button className="tab" onClick={() => navigate('/category/coffee')}>кофе</button>
-          <button className="tab">не кофе</button>
-          <button className="tab">еда</button>
-          <button className="tab">для дома</button>
+          <button className="tab" onClick={() => navigate('/category/non-coffee')}>не кофе</button>
+          <button className="tab" onClick={() => navigate('/category/food')}>еда</button>
+          <button className="tab" onClick={() => navigate('/category/home')}>для дома</button>
         </div>
 
         {/* Персонализированное приветствие */}

@@ -1,11 +1,12 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
+import { categoriesData } from '../data/categoriesData';
 import '../styles/CategoryPage.css';
 
 function CategoryPage() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('coffee');
-  const [activeSubTab, setActiveSubTab] = useState('milk-coffee');
+  const { category } = useParams();
+  const [activeTab, setActiveTab] = useState(category);
   const [isTabsSticky, setIsTabsSticky] = useState(false);
   const tabsRef = useRef(null);
 
@@ -18,61 +19,11 @@ function CategoryPage() {
     { id: 'home', label: 'для дома' }
   ];
 
-  const subTabs = [
-    { id: 'milk-coffee', label: 'кофе с молоком' },
-    { id: 'black-coffee', label: 'черный кофе' },
-    { id: 'filter', label: 'фильтр' },
-    { id: 'author-filter', label: 'фильтр авторский' },
-    { id: 'funnel', label: 'воронка' },
-    { id: 'ice-milk-coffee', label: 'айс кофе с молоком' },
-    { id: 'ice-black-coffee', label: 'айс черный кофе' }
-  ];
+  const currentCategory = categoriesData[category] || categoriesData['coffee'];
+  const [activeSubTab, setActiveSubTab] = useState(currentCategory.subTabs[0]?.id || '');
 
-  const categories = [
-    {
-      id: 'milk-coffee',
-      name: 'Кофе с молоком',
-      hero: {
-        name: 'Капучино',
-        price: '1 150 т',
-        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600'
-      },
-      items: [
-        { name: 'Латте', price: '1 200 т', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400' },
-        { name: 'Флэт Уайт', price: '1 300 т', image: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400' },
-        { name: 'Мокко', price: '1 400 т', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400' },
-        { name: 'Раф', price: '1 350 т', image: 'https://images.unsplash.com/photo-1568660358238-18d8cbc829fc?w=400' }
-      ]
-    },
-    {
-      id: 'black-coffee',
-      name: 'Черный кофе',
-      hero: {
-        name: 'Эспрессо',
-        price: '900 т',
-        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600'
-      },
-      items: [
-        { name: 'Американо', price: '950 т', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400' },
-        { name: 'Лунго', price: '1 000 т', image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400' },
-        { name: 'Доппио', price: '1 100 т', image: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400' }
-      ]
-    },
-    {
-      id: 'ice-milk-coffee',
-      name: 'Айс кофе с молоком',
-      hero: {
-        name: 'Айс Латте',
-        price: '1 350 т',
-        image: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=600'
-      },
-      items: [
-        { name: 'Айс Капучино', price: '1 300 т', image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400' },
-        { name: 'Айс Мокко', price: '1 500 т', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400' },
-        { name: 'Колд Брю Латте', price: '1 450 т', image: 'https://images.unsplash.com/photo-1568660358238-18d8cbc829fc?w=400' }
-      ]
-    }
-  ];
+  const subTabs = currentCategory.subTabs || [];
+  const categories = currentCategory.categories || [];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,11 +37,14 @@ function CategoryPage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setActiveTab(category);
+    setActiveSubTab(currentCategory.subTabs[0]?.id || '');
+  }, [category, currentCategory.subTabs]);
+
   const handleTabClick = (tabId) => {
     setActiveTab(tabId);
-    if (tabId !== 'coffee') {
-      navigate('/');
-    }
+    navigate(`/category/${tabId}`);
   };
 
   return (
@@ -111,11 +65,11 @@ function CategoryPage() {
 
       {/* Hero Section */}
       <div className="hero-section">
-        <div className="hero-image-category" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200)'}}></div>
+        <div className="hero-image-category" style={{backgroundImage: `url(${currentCategory.heroImage})`}}></div>
         <div className="gradient-overlay"></div>
         <div className="hero-content">
-          <h1 className="hero-title">Латте</h1>
-          <p className="hero-price">2 100 т</p>
+          <h1 className="hero-title">{currentCategory.heroProduct.name}</h1>
+          <p className="hero-price">{currentCategory.heroProduct.price}</p>
         </div>
       </div>
 
