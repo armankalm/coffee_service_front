@@ -1,0 +1,126 @@
+.stores-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* Search Header */
+.search-header {
+  background-color: white;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: #4a90e2;
+}
+
+.map-icon-button,
+.close-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.map-icon-button:hover,
+.close-button:hover {
+  background-color: #e0e0e0;
+}
+
+/* Stores Content */
+.stores-content {
+  padding: 24px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.city-section {
+  margin-bottom: 40px;
+}
+
+.city-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4a90e2;
+  margin-bottom: 20px;
+}
+
+.stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.store-item {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.store-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.store-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.store-address {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.store-hours {
+  font-size: 14px;
+  color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .city-name {
+    font-size: 24px;
+  }
+
+  .store-name {
+    font-size: 16px;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+}
